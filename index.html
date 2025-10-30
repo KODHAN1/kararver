@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎲 Karar Verme Yardımcısı</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ff9966, #ff5e62);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 25px;
+      border-radius: 16px;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 400px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      border-radius: 8px;
+      border: none;
+      padding: 10px;
+      font-size: 1rem;
+      resize: none;
+      outline: none;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #00c6ff;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #0099cc;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎲 Karar Verme Yardımcısı</h1>
+
+  <div class="box">
+    <p>Karar vermek istediğin seçenekleri <strong>virgülle ayırarak</strong> yaz:</p>
+    <textarea id="options" placeholder="Örnek: pizza, hamburger, döner"></textarea>
+    <button onclick="makeDecision()">Karar Ver!</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function makeDecision() {
+      const text = document.getElementById("options").value.trim();
+      const result = document.getElementById("result");
+
+      if (!text) {
+        result.innerHTML = "⛔ Lütfen en az iki seçenek gir!";
+        return;
+      }
+
+      const options = text.split(",").map(o => o.trim()).filter(o => o !== "");
+      if (options.length < 2) {
+        result.innerHTML = "⚠️ En az iki farklı seçenek yazmalısın!";
+        return;
+      }
+
+      const randomChoice = options[Math.floor(Math.random() * options.length)];
+      result.innerHTML = `✅ <strong>${randomChoice}</strong> seçildi!`;
+    }
+  </script>
+</body>
+</html>
